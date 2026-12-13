@@ -64,10 +64,10 @@ Confusion matrix (logistic regression):
 ## Next steps
 
 - Compare logistic regression, random forest and a boosted model with stratified cross-validation
--Handle class imbalance with class weights and undersampling, applied inside pipelines to avoid leakage
--Tune the decision threshold with a cost-based analysis, using validation data only
--Error analysis on missed fraud cases
--Streamlit demo
+- Handle class imbalance with class weights and undersampling, applied inside pipelines to avoid leakage
+- Tune the decision threshold with a cost-based analysis, using validation data only
+- Error analysis on missed fraud cases
+- Streamlit demo
 
 ## Project structure
 
