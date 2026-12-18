@@ -116,5 +116,5 @@ Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn
 
 Riddhi Patil
 
-GitHub: [riddhipatil1079-ux](https://github.com/riddhipatil1079-ux) | LinkedIn: [your-profile](https://www.linkedin.com/in/your-profile)
+GitHub: [riddhipatil1079-ux](https://github.com/riddhipatil1079-ux) | LinkedIn: [Riddhi Patil](https://www.linkedin.com/in/riddhi-patil-)
 
