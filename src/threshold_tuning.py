@@ -57,3 +57,55 @@ pipe = Pipeline([
         random_state=42
     ))
 ])
+
+def total_cost(y_true, prob , amount , thr) :
+    flagged = prob>=thr
+    missed = (y_true==1) & (~flagged)
+    return amount[missed].sum() + REVIEW_COST * flagged.sum()
+
+cv = StratifiedKFold(
+    n_splits = 5,
+    shuffle=True,
+    random_state=42
+)
+
+oof = cross_val_predict(
+    pipe , 
+    x_train ,
+    y_train ,
+    cv = cv,
+    method = "predict_proba"
+)[:,1]
+
+#Choose threshold using training data 
+thresholds = np.linspace(0.05,0.99,95)
+amt_tr = x_train["Amount"].values 
+y_tr = y_train.values 
+
+costs = np.array([
+    total_cost(y_tr , oof , amt_tr , thr)
+    for thr in thresholds 
+])
+
+best_thr = thresholds[costs.argmin()]
+print("Best Threshold : " , round(best_thr , 2))
+
+plt.plot(thresholds , costs , label = "Total Cost")
+plt.axvline(best_thr , color = "green" , linestyle = "--" , label="Best Threshold")
+plt.xlabel("Threshold")
+plt.ylabel("Total cost")
+plt.title("Threshold Tuning")
+plt.legend()
+plt.savefig("outputs/threshold_tuning.png")
+plt.close()
+
+pipe.fit(x_train , y_train)
+test_prob = pipe.predict_proba(x_test)[:,1]
+y_test_pred = y_test.values
+amt_test = x_test["Amount"].values 
+
+print("Average precision : " , round(average_precision_score(y_test_pred , test_prob ),4))
+
+
+
+
