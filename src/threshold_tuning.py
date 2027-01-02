@@ -90,16 +90,15 @@ costs = np.array([
 best_thr = thresholds[costs.argmin()]
 print("Best Threshold : " , round(best_thr , 2))
 
-plt.plot(thresholds , costs , label = "Total Cost")
-plt.axvline(best_thr , color = "green" , linestyle = "--" , label="Best Threshold")
-plt.xlabel("Threshold")
-plt.ylabel("Total cost")
-plt.title("Threshold Tuning")
+plt.figure(figsize=(7, 5))
+plt.plot(thresholds, costs, label="Total cost (training, out-of-fold)")
+plt.axvline(0.5, color="gray", linestyle=":", label="Default 0.50")
+plt.axvline(best_thr, color="green", linestyle="--", label=f"Chosen {best_thr:.2f}")
+plt.xlabel("Decision threshold")
+plt.ylabel("Total cost (training, cross-validated)")
+plt.title("Cost vs decision threshold")
 plt.legend()
-plt.savefig("outputs/threshold_tuning.png",
-    dpi=200,
-    bbox_inches="tight"
-)
+plt.savefig("outputs/threshold_tuning.png", dpi=200, bbox_inches="tight")
 plt.close()
 
 pipe.fit(x_train , y_train)
@@ -229,3 +228,6 @@ print(
     "Transactions between 0.50 and 0.57:",
     ((test_prob >= 0.5) & (test_prob < 0.57)).sum()
 )
+
+mask = (oof >= 0.57) & (oof < 0.58) & (y_tr == 1)
+print("Fraud amounts with out-of-fold score between 0.57 and 0.58:", amt_tr[mask])
