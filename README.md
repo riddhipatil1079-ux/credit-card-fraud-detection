@@ -148,6 +148,7 @@ The default threshold of 0.50 was compared with the tuned threshold of 0.57.
 | Tuned 0.57 | 0.4118 | 0.8105 | 0.5461 | 77 | 110 | 18 | 4,720.58 |
 
 The tuned threshold reduced the estimated cost by 26.21 compared with the default threshold.
+The chart shows out-of-fold cost on the training set, not test cost. The minimum at 0.57 sits immediately before a jump of about 750 in cost. A check showed that a single fraud of 776.83 has an out-of-fold score between 0.57 and 0.58, so it becomes a missed fraud just above the chosen threshold. The selected threshold is therefore sensitive to individual transactions, and the difference between 0.50 and 0.57 is small.
 
 ### Cost Comparison
 
